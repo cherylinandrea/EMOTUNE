@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment files (real secrets never go to GitHub)
+.env
+.env.*
+!.env.example
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# ML data and checkpoints (large files)
+ml/data/
+ml/checkpoints/
+*.pt
+*.pth
+
+# OS / editor
+.DS_Store
+Thumbs.db
