@@ -1,1 +1,31 @@
-# PyTorch and training libraries are added in Step 2.
+# ML dependencies for Step 2 (emotion model training pipeline).
+#
+# torch==2.4.1 / torchvision==0.19.1 is the officially matched pair
+# (confirmed against pytorch.org's version-compatibility table) and
+# both support Python 3.9-3.12, so this is compatible with your
+# Windows + Python 3.10.5 environment.
+#
+# On Windows specifically, plain `pip install -r requirements.txt`
+# installs a self-contained wheel: it will use your GPU if CUDA is
+# available and otherwise run on CPU automatically, with no extra
+# steps either way. (The separate huge nvidia-*-cu12 pip packages you
+# may have seen mentioned elsewhere only apply on Linux - Windows
+# wheels bundle what they need directly.)
+#
+# If you have no GPU and want a smaller download, install the CPU-only
+# build explicitly instead, then install the rest of this file:
+#   pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cpu
+#   pip install numpy pandas scikit-learn matplotlib Pillow onnx onnxruntime tqdm
+# Either path ends up with a working CPU-capable environment.
+
+torch==2.4.1
+torchvision==0.19.1
+
+numpy>=1.26,<2.0
+pandas>=2.1
+scikit-learn>=1.4
+matplotlib>=3.8
+Pillow>=10.2
+onnx>=1.16
+onnxruntime>=1.18
+tqdm>=4.66

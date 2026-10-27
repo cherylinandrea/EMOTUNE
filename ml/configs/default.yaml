@@ -1,0 +1,18 @@
+# Reference copy of src/train.py's default hyperparameters.
+# This file is documentation, not machine-loaded — train.py uses
+# command-line arguments (see `python -m src.train --help`). Keeping
+# a YAML copy avoids requiring an extra dependency (PyYAML) just to
+# read defaults, while still giving a single place to see them at a
+# glance and copy into a real run's command line.
+
+data_csv: data/fer2013.csv
+output_dir: checkpoints
+image_size: 224          # see src/transforms.py for why 224, not the
+                          # official 384, is used as the default
+batch_size: 64
+epochs: 20
+lr: 0.0003
+weight_decay: 0.0001
+num_workers: 2
+seed: 42
+pretrained: true          # ImageNet-pretrained EfficientNetV2-S backbone
