@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "node scripts/copy-ort-wasm.mjs"
+    "postinstall": "node scripts/copy-ort-wasm.mjs && node scripts/copy-mediapipe-wasm.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3",
     "next": "16.3.6",
     "onnxruntime-web": "^1.31.1",
     "react": "19.2.8",
@@ -23,6 +25,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^2.1.9"
   }
 }
