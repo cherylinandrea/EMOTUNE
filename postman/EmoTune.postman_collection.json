@@ -1,0 +1,154 @@
+{
+  "info": {
+    "name": "EmoTune API",
+    "description": "Step 7 — GET /health and POST /recommendation, with both valid and invalid-input cases. Import into Postman and run against http://localhost:8000 (the {{baseUrl}} variable).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('status field is ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /recommendation — happy + cheer-me-up (valid)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/recommendation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"emotion\": \"happy\",\n  \"intent\": \"cheer-me-up\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('descriptor matches request', () => {",
+              "  pm.expect(body.descriptor.emotion).to.eql('happy');",
+              "  pm.expect(body.descriptor.intent).to.eql('cheer-me-up');",
+              "});",
+              "pm.test('track has a Spotify URL', () => pm.expect(body.track.url).to.include('open.spotify.com'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /recommendation — sad + sit-with-it (valid, with confidence)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/recommendation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"emotion\": \"sad\",\n  \"intent\": \"sit-with-it\",\n  \"confidence\": 0.74\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('tags are present', () => pm.expect(body.descriptor.tags.length).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /recommendation — invalid emotion (expect 422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/recommendation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"emotion\": \"excited\",\n  \"intent\": \"cheer-me-up\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 422', () => pm.response.to.have.status(422));",
+              "pm.test('structured error shape', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.error.code).to.eql('validation_error');",
+              "  pm.expect(body.error.message).to.be.a('string');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /recommendation — missing intent field (expect 422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/recommendation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"emotion\": \"happy\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 422', () => pm.response.to.have.status(422));",
+              "pm.test('structured error shape', () => pm.expect(pm.response.json().error.code).to.eql('validation_error'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /recommendation — confidence out of range (expect 422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/recommendation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"emotion\": \"happy\",\n  \"intent\": \"cheer-me-up\",\n  \"confidence\": 1.5\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 422', () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
