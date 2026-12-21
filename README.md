@@ -7,33 +7,3 @@ Webcam frames stay in the browser. Face detection and emotion inference run loca
 ## Status
 
 V1 in progress. See `docs/development-plan.md`.
-
-## Quick start
-
-### Backend
-
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-### Frontend
-
-Open a separate terminal from the repository root:
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-### Tests
-
-Run from the repository root with the backend virtual environment activated:
-
-```powershell
-pytest
-```
